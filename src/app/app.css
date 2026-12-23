@@ -352,85 +352,129 @@ h1 {
   color: rgba(255, 255, 255, .85);
 }
 
-/* Full-screen snow backdrop; never blocks clicks */
+/* Full-screen backdrop; never blocks clicks */
 .snow {
   position: fixed;
-  inset: 0 -40px;
+  inset: 0;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  animation: snowSway 7s ease-in-out infinite alternate;
 }
 
-/* Extra height above the screen keeps the loop seamless */
-.snow-layer {
+/* Holds the reusable snowflake drawing; not visible itself */
+.flake-shape {
   position: absolute;
-  inset: -520px 0 0;
+  width: 0;
+  height: 0;
 }
 
-/* Different tile sizes per layer hide the repeating pattern */
-.snow-far {
+.flake {
+  position: absolute;
+  top: -60px;
+  color: #ffffff;
+}
+
+/* Kept near the sides so the main text stays clear.
+   Negative delays make the screen look full from the first moment */
+.flake-1 {
+  left: 3%;
+  width: 34px;
+  height: 34px;
   opacity: .5;
-  background-image: radial-gradient(circle at 34px 48px, #ffffff 1px, transparent 2px),
-  radial-gradient(circle at 142px 22px, #ffffff 1px, transparent 2px),
-  radial-gradient(circle at 208px 118px, #ffffff 1px, transparent 2px),
-  radial-gradient(circle at 76px 156px, #ffffff 1px, transparent 2px),
-  radial-gradient(circle at 168px 214px, #ffffff 1px, transparent 2px),
-  radial-gradient(circle at 20px 232px, #ffffff 1px, transparent 2px);
-  background-size: 230px 250px;
-  animation: snowFallFar 16s linear infinite;
+  animation: flakeDriftRight 26s linear -4s infinite;
 }
 
-.snow-mid {
-  opacity: .65;
-  background-image: radial-gradient(circle at 58px 70px, #ffffff 1.5px, transparent 3px),
-  radial-gradient(circle at 262px 34px, #ffffff 2px, transparent 3px),
-  radial-gradient(circle at 176px 188px, #ffffff 1.5px, transparent 3px),
-  radial-gradient(circle at 318px 262px, #ffffff 2px, transparent 3px),
-  radial-gradient(circle at 92px 318px, #ffffff 2px, transparent 3px);
-  background-size: 350px 370px;
-  animation: snowFallMid 15s linear infinite;
+.flake-2 {
+  left: 10%;
+  width: 18px;
+  height: 18px;
+  opacity: .4;
+  animation: flakeDriftLeft 34s linear -21s infinite;
 }
 
-/* Large, soft, fast flakes feel closest to the viewer */
-.snow-near {
-  opacity: .75;
-  background-image: radial-gradient(circle at 96px 84px, #ffffff 2px, transparent 5px),
-  radial-gradient(circle at 402px 208px, #ffffff 3px, transparent 6px),
-  radial-gradient(circle at 228px 412px, #ffffff 2px, transparent 5px);
-  background-size: 490px 520px;
-  animation: snowFallNear 12s linear infinite;
+.flake-3 {
+  left: 16%;
+  width: 46px;
+  height: 46px;
+  opacity: .28;
+  animation: flakeDriftRight 30s linear -15s infinite;
 }
 
-/* Each distance must equal its layer's tile height to avoid a visible jump */
-@keyframes snowFallFar {
-  to {
-    transform: translateY(250px);
-  }
+.flake-4 {
+  left: 23%;
+  width: 22px;
+  height: 22px;
+  opacity: .45;
+  animation: flakeDriftLeft 24s linear -9s infinite;
 }
 
-@keyframes snowFallMid {
-  to {
-    transform: translateY(370px);
-  }
+.flake-5 {
+  left: 29%;
+  width: 14px;
+  height: 14px;
+  opacity: .35;
+  animation: flakeDriftRight 38s linear -30s infinite;
 }
 
-@keyframes snowFallNear {
-  to {
-    transform: translateY(520px);
-  }
+.flake-6 {
+  left: 70%;
+  width: 16px;
+  height: 16px;
+  opacity: .35;
+  animation: flakeDriftLeft 36s linear -12s infinite;
 }
 
-@keyframes snowSway {
+.flake-7 {
+  left: 76%;
+  width: 40px;
+  height: 40px;
+  opacity: .28;
+  animation: flakeDriftRight 29s linear -24s infinite;
+}
+
+.flake-8 {
+  left: 83%;
+  width: 20px;
+  height: 20px;
+  opacity: .45;
+  animation: flakeDriftLeft 25s linear -3s infinite;
+}
+
+.flake-9 {
+  left: 89%;
+  width: 30px;
+  height: 30px;
+  opacity: .45;
+  animation: flakeDriftRight 32s linear -19s infinite;
+}
+
+.flake-10 {
+  left: 95%;
+  width: 18px;
+  height: 18px;
+  opacity: .5;
+  animation: flakeDriftLeft 27s linear -11s infinite;
+}
+
+@keyframes flakeDriftRight {
   from {
-    transform: translateX(-20px);
+    transform: translate(0, 0) rotate(0deg);
   }
   to {
-    transform: translateX(20px);
+    transform: translate(50px, calc(100vh + 120px)) rotate(200deg);
   }
 }
 
-/* Hides snow for users who turn off motion on their device */
+@keyframes flakeDriftLeft {
+  from {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate(-50px, calc(100vh + 120px)) rotate(-200deg);
+  }
+}
+
+/* Hides snowflakes for users who turn off motion on their device */
 @media (prefers-reduced-motion: reduce) {
   .snow {
     display: none;
