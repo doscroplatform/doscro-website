@@ -4,26 +4,29 @@
 }
 
 .hero {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 48px 32px;
+  padding: 40px 32px;
   font-family: Inter, "Segoe UI", Arial, sans-serif;
 }
 
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 20px;
-  margin-bottom: 28px;
+  gap: 10px;
+  padding: 9px 18px;
+  margin-bottom: 20px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: #eef2ff;
+  background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255, 255, 255, .18);
+  color: #ffffff;
   font-size: .9rem;
   font-weight: 600;
   backdrop-filter: blur(12px);
@@ -31,104 +34,47 @@
 
 h1 {
   margin: 0;
-  font-size: clamp(4rem, 9vw, 6rem);
+  font-size: clamp(3.5rem, 9vw, 5.75rem);
   font-weight: 800;
+  line-height: 1.05;
   letter-spacing: -3px;
   color: #ffffff;
   text-shadow: 0 10px 30px rgba(0, 0, 0, .15);
 }
 
 .tagline {
-  margin: 22px 0 0;
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin: 12px 0 0;
+  font-size: clamp(1.4rem, 3vw, 2rem);
   font-weight: 500;
-  color: rgba(255, 255, 255, .92);
+  color: #ffffff;
 }
 
 .description {
-  max-width: 760px;
-  margin: 42px auto 0;
-  font-size: 1.25rem;
-  line-height: 1.9;
-  color: rgba(255, 255, 255, .75);
+  max-width: 560px;
+  margin: 18px auto 0;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, .85);
 }
 
-.divider {
-  width: 110px;
-  height: 2px;
-  margin: 30px 0 32px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .22);
+/* Shared size for small inline icons */
+.icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
 }
 
-.contact-section {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.contact-label {
-  margin-bottom: 18px;
-  color: rgba(255, 255, 255, .65);
-  font-size: 1rem;
-}
-
-.email {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  color: #ffffff;
-  text-decoration: none;
-  font-size: 1.35rem;
-  font-weight: 600;
-  transition: .25s ease;
-}
-
-.email-icon {
-  font-size: 1.25rem;
-}
-
-.email:hover {
-  transform: translateY(-2px);
-  color: #ffffff;
-}
-
-@media (max-width: 768px) {
-  .hero {
-    padding: 40px 24px;
-  }
-
-  .badge {
-    margin-bottom: 32px;
-  }
-
-  .tagline {
-    font-size: 1.45rem;
-  }
-
-  .description {
-    font-size: 1.05rem;
-    line-height: 1.8;
-    margin-top: 32px;
-  }
-
-  .divider {
-    margin: 44px 0 34px;
-  }
-
-  .email {
-    font-size: 1.15rem;
-  }
-}
-
+/* Status card */
 .status-update {
   width: 100%;
   max-width: 620px;
-  margin: 20px auto 0;
-  padding: 22px 26px;
+  margin: 36px auto 0;
+  padding: 24px 26px;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, .1);
+  border: 1px solid rgba(255, 255, 255, .18);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .14);
   backdrop-filter: blur(12px);
   text-align: left;
   box-sizing: border-box;
@@ -161,11 +107,11 @@ h1 {
 }
 
 @keyframes statusPulse {
-  0% {
+  from {
     transform: scale(1);
-    opacity: 0.7;
+    opacity: .7;
   }
-  100% {
+  to {
     transform: scale(2.6);
     opacity: 0;
   }
@@ -176,7 +122,14 @@ h1 {
   font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, .7);
+  color: rgba(255, 255, 255, .85);
+}
+
+/* Pushes the date to the right edge of the card */
+.status-date {
+  margin-left: auto;
+  font-size: .8rem;
+  color: rgba(255, 255, 255, .85);
 }
 
 .status-body {
@@ -192,10 +145,15 @@ h1 {
   width: 46px;
   height: 46px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, .14);
   color: #ffffff;
-  font-size: 1.15rem;
   flex-shrink: 0;
+}
+
+.status-svg {
+  display: block;
+  width: 22px;
+  height: 22px;
 }
 
 .status-title {
@@ -208,40 +166,273 @@ h1 {
 .status-message {
   margin: 0;
   font-size: .98rem;
-  line-height: 1.7;
-  color: rgba(255, 255, 255, .72);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, .85);
+}
+
+/* Roadmap: move step-active to the next item as the project progresses */
+.steps {
+  display: flex;
+  gap: 10px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 3px solid rgba(255, 255, 255, .22);
+  font-size: .88rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, .8);
+}
+
+.step-active {
+  border-top-color: #4ade80;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Half-filled bar marks a step that is being prepared */
+.step-half {
+  border-image: linear-gradient(to right, #4ade80 50%, rgba(255, 255, 255, .22) 50%) 1;
+  color: #ffffff;
+}
+
+/* Contact */
+.contact-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 32px;
+}
+
+.contact-label {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, .85);
+}
+
+.pilot-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1e1b4b;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .18);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.pilot-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .24);
+}
+
+.email-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 14px;
+}
+
+.email {
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.copy-button {
+  display: flex;
+  padding: 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.copy-button:hover {
+  background: rgba(255, 255, 255, .14);
+}
+
+/* Sits outside the row so the email never shifts when it appears */
+.copy-status {
+  position: absolute;
+  left: 100%;
+  margin-left: 4px;
+  font-size: .85rem;
+  color: #ffffff;
+}
+
+/* Visible outline for keyboard users */
+.pilot-button:focus-visible,
+.email:focus-visible,
+.copy-button:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.footer {
+  margin-top: 24px;
+  font-size: .85rem;
+  color: rgba(255, 255, 255, .8);
 }
 
 @media (max-width: 768px) {
+  .hero {
+    padding: 32px 20px;
+  }
+
+  .description {
+    font-size: 1.05rem;
+  }
+
   .status-update {
-    margin-top: 32px;
-    padding: 18px 20px;
+    margin-top: 28px;
+    padding: 20px;
   }
 
   .status-icon {
     width: 40px;
     height: 40px;
-    font-size: 1rem;
   }
 
-  .status-title {
-    font-size: 1rem;
-  }
-
-  .status-message {
-    font-size: .92rem;
-  }
-}
-
-.status-svg {
-  width: 22px;
-  height: 22px;
-  display: block;
-}
-
-@media (max-width: 768px) {
   .status-svg {
     width: 19px;
     height: 19px;
+  }
+}
+
+/* Narrow screens stack the roadmap so labels stay on one line */
+@media (max-width: 520px) {
+  .steps {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .step {
+    padding: 2px 0 2px 12px;
+    border-top: 0;
+    border-left: 3px solid rgba(255, 255, 255, .22);
+  }
+
+  .step-active {
+    border-left-color: #4ade80;
+  }
+
+  .step-half {
+    border-image: linear-gradient(to bottom, #4ade80 50%, rgba(255, 255, 255, .22) 50%) 1;
+  }
+}
+
+/* Stops the pulse for users who turn off motion on their device */
+@media (prefers-reduced-motion: reduce) {
+  .status-dot::after {
+    animation: none;
+  }
+}
+
+.greeting {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 24px 0 0;
+  font-size: .95rem;
+  color: rgba(255, 255, 255, .85);
+}
+
+/* Full-screen snow backdrop; never blocks clicks */
+.snow {
+  position: fixed;
+  inset: 0 -40px;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  animation: snowSway 7s ease-in-out infinite alternate;
+}
+
+/* Extra height above the screen keeps the loop seamless */
+.snow-layer {
+  position: absolute;
+  inset: -520px 0 0;
+}
+
+/* Different tile sizes per layer hide the repeating pattern */
+.snow-far {
+  opacity: .5;
+  background-image: radial-gradient(circle at 34px 48px, #ffffff 1px, transparent 2px),
+  radial-gradient(circle at 142px 22px, #ffffff 1px, transparent 2px),
+  radial-gradient(circle at 208px 118px, #ffffff 1px, transparent 2px),
+  radial-gradient(circle at 76px 156px, #ffffff 1px, transparent 2px),
+  radial-gradient(circle at 168px 214px, #ffffff 1px, transparent 2px),
+  radial-gradient(circle at 20px 232px, #ffffff 1px, transparent 2px);
+  background-size: 230px 250px;
+  animation: snowFallFar 16s linear infinite;
+}
+
+.snow-mid {
+  opacity: .65;
+  background-image: radial-gradient(circle at 58px 70px, #ffffff 1.5px, transparent 3px),
+  radial-gradient(circle at 262px 34px, #ffffff 2px, transparent 3px),
+  radial-gradient(circle at 176px 188px, #ffffff 1.5px, transparent 3px),
+  radial-gradient(circle at 318px 262px, #ffffff 2px, transparent 3px),
+  radial-gradient(circle at 92px 318px, #ffffff 2px, transparent 3px);
+  background-size: 350px 370px;
+  animation: snowFallMid 15s linear infinite;
+}
+
+/* Large, soft, fast flakes feel closest to the viewer */
+.snow-near {
+  opacity: .75;
+  background-image: radial-gradient(circle at 96px 84px, #ffffff 2px, transparent 5px),
+  radial-gradient(circle at 402px 208px, #ffffff 3px, transparent 6px),
+  radial-gradient(circle at 228px 412px, #ffffff 2px, transparent 5px);
+  background-size: 490px 520px;
+  animation: snowFallNear 12s linear infinite;
+}
+
+/* Each distance must equal its layer's tile height to avoid a visible jump */
+@keyframes snowFallFar {
+  to {
+    transform: translateY(250px);
+  }
+}
+
+@keyframes snowFallMid {
+  to {
+    transform: translateY(370px);
+  }
+}
+
+@keyframes snowFallNear {
+  to {
+    transform: translateY(520px);
+  }
+}
+
+@keyframes snowSway {
+  from {
+    transform: translateX(-20px);
+  }
+  to {
+    transform: translateX(20px);
+  }
+}
+
+/* Hides snow for users who turn off motion on their device */
+@media (prefers-reduced-motion: reduce) {
+  .snow {
+    display: none;
   }
 }
